@@ -12,7 +12,9 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-hangar-kit-sdk = { git = "https://github.com/hangar-ai/hangar", branch = "feat/native-rust" }
+# The kit SDK, at a release of its repository; Cargo.lock pins the commit. To move to another,
+# change the tag, run scripts/build-native.sh and commit both.
+hangar-kit-sdk = { git = "https://github.com/hangar-ai/kit-sdk", tag = "v1.0.0" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 

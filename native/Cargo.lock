@@ -4,8 +4,8 @@ version = 4
 
 [[package]]
 name = "hangar-kit-sdk"
-version = "1.12.1"
-source = "git+https://github.com/hangar-ai/hangar?branch=feat%2Fnative-rust#b0ea65b180991f4ecd88984c0a69d168a57545e8"
+version = "1.0.0"
+source = "git+https://github.com/hangar-ai/kit-sdk?tag=v1.0.0#b265b61304d19ba9079b1323a4fdce64db0a0454"
 dependencies = [
  "hangar-kit-ui",
  "serde",
@@ -14,8 +14,8 @@ dependencies = [
 
 [[package]]
 name = "hangar-kit-ui"
-version = "1.12.1"
-source = "git+https://github.com/hangar-ai/hangar?branch=feat%2Fnative-rust#b0ea65b180991f4ecd88984c0a69d168a57545e8"
+version = "1.0.0"
+source = "git+https://github.com/hangar-ai/kit-sdk?tag=v1.0.0#b265b61304d19ba9079b1323a4fdce64db0a0454"
 dependencies = [
  "serde",
  "serde_json",

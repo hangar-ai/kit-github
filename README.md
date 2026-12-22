@@ -103,27 +103,23 @@ for and when, what the page shows, and that every call it makes is one the manif
 grants that tab. The fixtures use invented names.
 
 `node --test` needs no install step. It checks the manifest against the rules of
-[docs/kits.md](https://github.com/hangar-ai/hangar/blob/main/docs/kits.md) and
-[docs/native/kits-native.md](https://github.com/hangar-ai/hangar/blob/main/docs/native/kits-native.md): `gh` only, reads
+[Hangar's documentation](https://hangarai.dev/docs): `gh` only, reads
 only, ids that cannot become an option, minimal permissions, and the native module the
 tabs name.
 
 ## This repository
 
 The tabs need Rust (the version `rust-toolchain.toml` names, with rustup) and the SDK,
-which Cargo fetches from the `feat/native-rust` branch of
-[hangar-ai/hangar](https://github.com/hangar-ai/hangar), locked by `native/Cargo.lock`
-(a release tag replaces the branch once one holds the SDK).
+which Cargo fetches from [hangar-ai/kit-sdk](https://github.com/hangar-ai/kit-sdk) at the tag
+`native/Cargo.toml` names, locked by `native/Cargo.lock`.
 
 **After changing anything in `native/`, run `scripts/build-native.sh` and commit
 `tabs/github.wasm` with it.** The same sources and compiler give the same bytes on any
 machine, and CI builds the module again and fails if the committed one differs
 (`scripts/build-native.sh --check` does the same locally).
 
-To try it in a window without Hangar:
-`cargo run -p hangar-kit-host --example preview -- tabs/github.wasm` from the Hangar
-repository. In a Hangar, link this folder in Settings › Kits and reload the tab from its
-bar after each build.
+To try it, link this folder in Settings › Kits and reload the tab from its bar after
+each build.
 
 CI calls [kit-check](https://github.com/hangar-ai/.github/blob/main/.github/workflows/kit-check.yml). A release is
 a tag, `v` and the manifest's version, and it reaches Hangar's gallery once
